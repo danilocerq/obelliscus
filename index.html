@@ -39,6 +39,10 @@ h1{font-size:clamp(3.4rem,7.5vw,6rem);line-height:.92;margin:1.25rem 0 0 -.04em;
 .sub{font-size:clamp(1.3rem,2vw,1.6rem);color:var(--mute);margin-top:1.5rem}
 .btn{display:inline-block;margin-top:2rem;background:var(--ink);color:var(--bg);padding:1rem 2.75rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
 .btn:hover{background:#fff}
+.alt{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.75rem 1.75rem;margin-top:1.75rem;font-size:.85rem;color:var(--mute)}
+.alt .addr{width:100%;color:var(--ink);user-select:all}
+.alt button,.alt a{background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 .15rem;font:inherit;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:inherit;cursor:pointer}
+.alt button:hover,.alt a:hover{color:var(--ink)}
 .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:4.5rem;border-top:1px solid var(--dim);display:flex;align-items:center;justify-content:space-between}
 /* serviços */
 .serv{height:330vh;position:relative}
@@ -142,6 +146,7 @@ li p{color:var(--mute);font-size:.95rem}
  <h2><span lang="pt-BR">Tem números soltos?</span><span lang="en">Scattered numbers?</span></h2>
  <p><span lang="pt-BR">Me conta o que você precisa decidir.</span><span lang="en">Tell me what you need to decide.</span></p>
  <a class="btn" id="mail" href="mailto:danilocsantos2005@gmail.com"><span lang="pt-BR">Enviar e-mail</span><span lang="en">Send an email</span></a>
+ <div class="alt"><span class="addr">danilocsantos2005@gmail.com</span><button type="button" id="copy" aria-live="polite"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span></button><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danilocsantos2005@gmail.com" target="_blank" rel="noopener"><span lang="pt-BR">Abrir no Gmail</span><span lang="en">Open in Gmail</span></a></div>
  <footer class="who k">
   <span>© <span lang="pt-BR">2026 Obelliscus · por Danilo Cerqueira</span><span lang="en">2026 Obelliscus · by Danilo Cerqueira</span></span>
   <span><a href="https://danilocerq.github.io">Portfólio</a> &nbsp; <a href="https://www.linkedin.com/company/obelliscus">LinkedIn</a></span>
@@ -154,6 +159,7 @@ var root=document.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)
 function setLang(l){root.dataset.lang=l;root.lang=l==='en'?'en':'pt-BR';try{localStorage.setItem('obl-lang',l)}catch(e){}}
 var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('obl-lang')}catch(e){}
 setLang((q||s||(navigator.language||'pt').slice(0,2))==='en'?'en':'pt');
+var cp=document.getElementById('copy'),cph=cp.innerHTML;cp.onclick=function(){function done(){cp.textContent=root.dataset.lang==='en'?'Copied':'Copiado';setTimeout(function(){cp.innerHTML=cph},2000)}function sel(){var r=document.createRange();r.selectNodeContents(document.querySelector('.alt .addr'));var g=getSelection();g.removeAllRanges();g.addRange(r)}navigator.clipboard?navigator.clipboard.writeText('danilocsantos2005@gmail.com').then(done,sel):sel()};
 document.getElementById('lang').onclick=function(){setLang(root.dataset.lang==='pt'?'en':'pt')};
 
 var c=document.getElementById('num'),x=c.getContext('2d'),hero=document.querySelector('.hero'),copy=document.querySelector('.copy');
