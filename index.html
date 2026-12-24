@@ -168,7 +168,7 @@ function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
 function build(){
  var st=c.parentNode,dpr=Math.min(devicePixelRatio||1,2);W=st.clientWidth;H=st.clientHeight;
  c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);seed=7;P=[];
- var mob=W<=900,base=H-(mob?92:100),top,cx,h2,wb,left;
+ var mob=W<=900,base=document.querySelector('.foot').offsetTop-parseFloat(getComputedStyle(document.documentElement).fontSize)*(mob?1.25:1.75),top,cx,h2,wb,left;
  if(mob){top=Math.max(copy.offsetTop+copy.offsetHeight+24,H*0.55);h2=base-top;cx=W/2;left=0}
  else{h2=Math.min(H*0.68,W*0.5);left=W*0.45}
  wb=Math.min(h2*0.25,W*0.3);
